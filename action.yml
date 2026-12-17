@@ -1,0 +1,61 @@
+name: "CRAGate — EU CRA & BSI TR-03183-2 Release Gate"
+description: "Deterministic EU CRA & BSI TR-03183-2 SBOM/KEV gate + Annex VII ZIP pack. Engineering aid only; not legal advice (RDG § 2)."
+author: "techrelis Sp. z o.o. (mikolaj@techrelis.com)"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  path:
+    description: "Repository directory, lockfile path, or CycloneDX/SPDX JSON path"
+    required: false
+    default: "."
+  config-path:
+    description: "Optional CRA manufacturer and product metadata JSON"
+    required: false
+    default: "cra.config.json"
+  fail-on-kev:
+    description: "Fail the workflow step if any dependency matches the CISA KEV catalog"
+    required: false
+    default: "true"
+  min-score:
+    description: "Fail the workflow step if the 0-100 CRA readiness score is below this integer"
+    required: false
+    default: "0"
+  offline:
+    description: "Disable live api.osv.dev batch queries (BSI rules + bundled CISA KEV still run)"
+    required: false
+    default: "false"
+  upload-sarif:
+    description: "Write SARIF 2.1.0 output (cragate-results.sarif) for GitHub Code Scanning"
+    required: false
+    default: "true"
+  license-key:
+    description: "Optional offline-verified CRAG1 Pro key to build the 8-file Annex VII ZIP"
+    required: false
+    default: ""
+  sme-simplified:
+    description: "Use CRA Article 33(5) simplified Annex VII layout when building the Pro ZIP"
+    required: false
+    default: "false"
+  pack-output:
+    description: "Output path for the generated Annex VII evidence ZIP (requires license-key)"
+    required: false
+    default: "cra-evidence.zip"
+outputs:
+  score:
+    description: "Overall 0-100 deterministic CRA readiness score"
+  status:
+    description: "Gate verdict (PASS, WARN, FAIL, or KEV-24H)"
+  kev-count:
+    description: "Number of active CISA KEV matches detected"
+  osv-count:
+    description: "Number of OSV.dev vulnerability advisories matched"
+  bsi-pass-count:
+    description: "Number of BSI TR-03183-2 v2.1.0 checks passed"
+  sarif-file:
+    description: "Path to generated SARIF 2.1.0 file (if enabled)"
+  pack-path:
+    description: "Path to generated Annex VII evidence ZIP (when license-key is supplied)"
+runs:
+  using: "node20"
+  main: "dist/index.js"

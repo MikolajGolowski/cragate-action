@@ -1,0 +1,9 @@
+{
+  "name": "cragate-action",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CRAGate GitHub Action — EU CRA & BSI TR-03183-2 Release Gate",
+  "author": "techrelis Sp. z o.o. <mikolaj@techrelis.com>",
+  "license": "MIT"
+}
